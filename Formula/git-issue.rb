@@ -1,9 +1,9 @@
 class GitIssue < Formula
   desc "Git-native issue tracking using hash-based IDs and git notes"
   homepage "https://github.com/nnunley/git-issue-tracker"
-  url "https://github.com/nnunley/git-issue-tracker/archive/refs/tags/v1.0.0-rc1.tar.gz"
-  sha256 "de760da1458e21a5029b36d6455d5ae55b44b6f5f9b7894cf95c16d7e9426425"
-  version "1.0.0-rc1"
+  url "https://github.com/nnunley/git-issue-tracker/archive/refs/tags/v1.0.0-rc2.tar.gz"
+  sha256 "8c9ae2445422153cf61380e16e85b0f26afba2be2d93cce54ec8f291c86bb2f7"
+  version "1.0.0-rc2"
   head "https://github.com/nnunley/git-issue-tracker.git", branch: "main"
   license "MIT"
 
@@ -20,10 +20,15 @@ class GitIssue < Formula
 
     (share/"git-issue").install "share/git-issue/statuses.default"
     (share/"git-issue").install "share/git-issue/statuses.beads"
+    (share/"git-issue/hooks").install "hooks/post-merge"
+    (share/"git-issue/hooks").install "hooks/pre-push"
 
     doc.install Dir["docs/*"]
     doc.install "README.md"
     doc.install "LICENSE"
+
+    man1.install Dir["man/man1/*.1"]
+    man8.install Dir["man/man8/*.8"]
 
     pkgshare.install "examples"
   end
