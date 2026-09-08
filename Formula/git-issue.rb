@@ -1,9 +1,9 @@
 class GitIssue < Formula
   desc "Git-native issue tracking using hash-based IDs and git notes"
   homepage "https://github.com/nnunley/git-issue-tracker"
-  url "https://github.com/nnunley/git-issue-tracker/archive/refs/tags/v1.0.0-rc5.tar.gz"
-  sha256 "3f98b5141981c8e75bc4a6c0b70fd5d7d09c44048bf70f6257c75730930d1bdc"
-  version "1.0.0-rc5"
+  url "https://github.com/nnunley/git-issue-tracker/archive/refs/tags/v1.0.0-rc6.tar.gz"
+  sha256 "c21c1952be465411eda2c5daedd4951dc8299edcd4a113f30fa457d1e65f3ed0"
+  version "1.0.0-rc6"
   head "https://github.com/nnunley/git-issue-tracker.git", branch: "main"
   license "MIT"
 
@@ -21,6 +21,7 @@ class GitIssue < Formula
     (share/"git-issue").install "share/git-issue/statuses.default"
     (share/"git-issue").install "share/git-issue/statuses.beads"
     (share/"git-issue/awk").install Dir["share/git-issue/awk/*.awk"]
+    (share/"git-issue/emacs").install Dir["share/git-issue/emacs/*.el"]
     (share/"git-issue/hooks").install "hooks/post-merge"
     (share/"git-issue/hooks").install "hooks/pre-push"
 
